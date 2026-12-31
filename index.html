@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leyes de los Exponentes · Laboratorio Arrastrable</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #eef0ff;
+    --card: #ffffff;
+    --st: #f5f7ff;
+    --tx: #1e2240;
+    --mut: #646b8c;
+    --bd: #d9def2;
+    --ac: #6d4aff;
+    --ac-bg: rgba(109, 74, 255, 0.12);
+
+    /* Código de colores didáctico (Modo Claro) */
+    --c-red: #dc2626;
+    --c-red-bg: rgba(220, 38, 38, 0.11);
+    --c-blue: #2563eb;
+    --c-blue-bg: rgba(37, 99, 235, 0.11);
+    --c-purp: #7c3aed;
+    --c-purp-bg: rgba(124, 58, 237, 0.11);
+    --c-amb: #d97706;
+    --c-amb-bg: rgba(217, 119, 6, 0.13);
+    --c-ok: #059669;
+    --c-ok-bg: rgba(5, 150, 105, 0.13);
+
+    --sh: 0 8px 24px rgba(45, 52, 110, 0.08);
+    --ui-scale: 1;
+  }
+
+  body.dark {
+    color-scheme: dark;
+    --bg: #0f1224;
+    --card: #181d36;
+    --st: #212746;
+    --tx: #f1f5f9;
+    --mut: #94a3b8;
+    --bd: #313961;
+    --ac: #8b74ff;
+    --ac-bg: rgba(139, 116, 255, 0.20);
+
+    /* Código de colores didáctico (Modo Oscuro) */
+    --c-red: #f87171;
+    --c-red-bg: rgba(248, 113, 113, 0.18);
+    --c-blue: #60a5fa;
+    --c-blue-bg: rgba(96, 165, 250, 0.18);
+    --c-purp: #a78bfa;
+    --c-purp-bg: rgba(167, 139, 250, 0.18);
+    --c-amb: #fbbf24;
+    --c-amb-bg: rgba(251, 191, 36, 0.18);
+    --c-ok: #34d399;
+    --c-ok-bg: rgba(52, 211, 153, 0.20);
+
+    --sh: 0 10px 28px rgba(0, 0, 0, 0.42);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--tx);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+    touch-action: pan-y;
+    overflow-x: hidden;
+    line-height: 1.38;
+    -webkit-tap-highlight-color: transparent;
+    font-size: calc(16px * var(--ui-scale));
+  }
+
+  /* 100% DEL ANCHO DE PANTALLA PARA CAÑÓN */
+  .app {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 10px 14px 24px;
+  }
+
+  /* ENCABEZADO COMPACTO */
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: linear-gradient(120deg, #6d4aff, #a855f7 52%, #ff4fa3);
+    color: #fff;
+    border-radius: 16px;
+    padding: 10px 16px;
+    box-shadow: var(--sh);
+    margin-bottom: 10px;
+  }
+  .hero-title h1 {
+    margin: 0;
+    font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+  .hero-title span {
+    font-size: clamp(0.76rem, 1.7vw, 0.88rem);
+    opacity: 0.94;
+    font-weight: 600;
+  }
+  .hero-btns {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .icon-btn {
+    font: inherit;
+    font-size: 0.96rem;
+    padding: 5px 10px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    min-height: 38px;
+    min-width: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.34); }
+
+  /* CONTROL GLOBAL A- / A+ */
+  .ui-zoom-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 10px;
+    padding: 2px 6px;
+  }
+  .ui-zoom-btn {
+    font: inherit;
+    font-weight: 900;
+    font-size: 0.85rem;
+    padding: 3px 9px;
+    min-height: 30px;
+    min-width: 34px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    cursor: pointer;
+  }
+  .ui-zoom-btn:hover { background: rgba(255, 255, 255, 0.35); }
+  .ui-zoom-pct {
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: #fff;
+    min-width: 44px;
+    text-align: center;
+  }
+
+  /* EXACTAMENTE 2 PESTAÑAS PRINCIPALES */
+  .tabs-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .tab-btn {
+    font: inherit;
+    font-weight: 900;
+    font-size: clamp(0.86rem, 2.2vw, 1rem);
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 2px solid var(--bd);
+    background: var(--card);
+    color: var(--tx);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 46px;
+    transition: all 0.16s;
+  }
+  .tab-btn.active {
+    background: linear-gradient(120deg, #6d4aff, #9333ea);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 5px 15px rgba(109, 74, 255, 0.28);
+  }
+  .tab-pill {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    white-space: nowrap;
+  }
+  .tab-btn:not(.active) .tab-pill {
+    background: var(--st);
+    color: var(--ac);
+  }
+  @media (max-width: 460px) { .tab-pill { display: none; } }
+
+  /* TARJETAS */
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--bd);
+    border-radius: 16px;
+    padding: 12px 14px;
+    box-shadow: var(--sh);
+  }
+
+  /* CONTROLES SUPERIORES */
+  .ctrl-card {
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  /* SELECTOR HORIZONTAL DE 7 LEYES */
+  .law-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 3px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .law-pills::-webkit-scrollbar { height: 5px; }
+  .law-pills::-webkit-scrollbar-thumb { background: var(--bd); border-radius: 99px; }
+  .law-pill {
+    flex: 0 0 auto;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 11px;
+    border: 1.8px solid var(--bd);
+    background: var(--st);
+    color: var(--tx);
+    cursor: pointer;
+    min-height: 40px;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .law-pill:hover { border-color: var(--ac); }
+  .law-pill.active {
+    background: var(--ac);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(109, 74, 255, 0.25);
+  }
+
+  /* BARRA DE PARÁMETROS */
+  .params-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .params-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .sel-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--st);
+    border: 1.6px solid var(--bd);
+    border-radius: 10px;
+    padding: 3px 9px;
+    font-size: 0.84rem;
+    font-weight: 900;
+    min-height: 40px;
+  }
+  .sel-wrap label { color: var(--mut); white-space: nowrap; }
+  .sel-wrap select {
+    border: 1px solid var(--bd);
+    background-color: var(--card);
+    color: var(--tx);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font: inherit;
+    font-weight: 900;
+    cursor: pointer;
+    min-height: 30px;
+  }
+  .sel-wrap select option { background-color: var(--card); color: var(--tx); }
+  .sel-wrap.s-red { border-color: var(--c-red); }
+  .sel-wrap.s-red select { color: var(--c-red); }
+  .sel-wrap.s-blue { border-color: var(--c-blue); }
+  .sel-wrap.s-blue select { color: var(--c-blue); }
+  .sel-wrap.s-purp { border-color: var(--c-purp); }
+  .sel-wrap.s-purp select { color: var(--c-purp); }
+
+  button.btn {
+    font: inherit;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 8px 15px;
+    border-radius: 11px;
+    border: 1.8px solid var(--bd);
+    background: var(--card);
+    color: var(--tx);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 40px;
+    transition: transform 0.1s, filter 0.15s;
+  }
+  button.btn:hover:not(:disabled) { border-color: var(--ac); filter: brightness(1.03); }
+  button.btn:active:not(:disabled) { transform: scale(0.96); }
+  button.btn.pri {
+    background: linear-gradient(120deg, #6d4aff, #9333ea);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(109, 74, 255, 0.28);
+  }
+  button.btn.ok {
+    background: linear-gradient(120deg, #059669, #10b981);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+  }
+  button.btn.sec { background: var(--st); }
+
+  /* ESPACIO DE TRABAJO APILADO AL 100% DEL ANCHO (PIZARRA ARRIBA + 3 TARJETAS ABAJO) */
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  /* UTILIDADES DE COLOR DIDÁCTICO */
+  .c-red { color: var(--c-red); }
+  .c-blue { color: var(--c-blue); }
+  .c-purp { color: var(--c-purp); }
+  .c-amb { color: var(--c-amb); }
+  .c-ok { color: var(--c-ok); }
+
+  /* NOTACIÓN MATEMÁTICA REAL */
+  .math {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-weight: 900;
+    line-height: 1.15;
+  }
+  .math sup {
+    font-size: 0.62em;
+    vertical-align: super;
+    line-height: 0;
+    margin-left: 1px;
+    position: relative;
+    top: -0.28em;
+    font-weight: 900;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 4px;
+  }
+  .frac .num {
+    padding: 4px 10px 6px;
+    border-bottom: 3px solid var(--tx);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    min-width: 56px;
+    min-height: 44px;
+  }
+  .frac .den {
+    padding: 6px 10px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    min-width: 56px;
+    min-height: 44px;
+  }
+  .dot {
+    color: var(--mut);
+    font-weight: 900;
+    user-select: none;
+    margin: 0 3px;
+  }
+
+  /* PIZARRA PRINCIPAL */
+  .board-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--bd);
+    margin-bottom: 12px;
+  }
+  .board-head-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .law-tag {
+    font-size: 0.85rem;
+    font-weight: 900;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: var(--ac-bg);
+    color: var(--ac);
+  }
+  .hint-mini { font-size: 0.82rem; font-weight: 700; color: var(--mut); }
+
+  /* MODO PANTALLA COMPLETA DE LA PIZARRA */
+  .board-card.fs-board {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: var(--card);
+  }
+  .board-card.fs-board .board-chain {
+    flex: 1 1 auto;
+    min-height: 50vh;
+    font-size: 1.15em;
+  }
+  .fs-board-close { display: none; }
+  .board-card.fs-board .fs-board-close { display: inline-flex; }
+  .board-card.fs-board .fs-board-open { display: none; }
+
+  /* PIZARRA DE CADENA DE IGUALDADES ACUMULATIVA */
+  .board-chain {
+    min-height: 260px;
+    background: var(--st);
+    border: 2.2px dashed var(--bd);
+    border-radius: 16px;
+    padding: 20px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    touch-action: pan-y;
+    width: 100%;
+  }
+
+  .chain-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 2px solid var(--bd);
+    border-radius: 16px;
+    padding: 12px 16px;
+    max-width: 100%;
+    transition: all 0.2s;
+    animation: popIn 0.26s ease both;
+  }
+  .chain-step.is-ref {
+    background: rgba(109, 74, 255, 0.04);
+    border-style: solid;
+    border-color: var(--bd);
+  }
+  body.dark .chain-step.is-ref { background: rgba(139, 116, 255, 0.08); }
+  .chain-step.is-active {
+    border-color: var(--ac);
+    box-shadow: 0 4px 16px rgba(109, 74, 255, 0.14);
+  }
+  .chain-step.is-final {
+    border-color: var(--c-ok);
+    background: var(--c-ok-bg);
+    box-shadow: 0 4px 16px rgba(5, 150, 105, 0.18);
+  }
+
+  .chain-lbl {
+    font-size: 0.76rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--mut);
+    background: var(--st);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .chain-step.is-active .chain-lbl { background: var(--ac-bg); color: var(--ac); }
+  .chain-step.is-final .chain-lbl { background: var(--c-ok); color: #fff; }
+
+  .eq-sep {
+    font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+    font-weight: 900;
+    color: var(--ac);
+    user-select: none;
+    padding: 0 4px;
+  }
+
+  @media (max-width: 600px) {
+    .board-chain { flex-direction: column; padding: 12px 8px; gap: 8px; }
+    .chain-step { width: 100%; padding: 9px 8px; }
+    .eq-sep { line-height: 1; padding: 0; }
+  }
+
+  .horiz-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; max-width: 100%; }
+  .factor-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; }
+
+  /* FICHAS MÁS GRANDES Y LEGIBLES PARA PROYECCIÓN */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 11px;
+    font-weight: 900;
+    font-size: clamp(1.08rem, 2.3vw, 1.32rem);
+    border: 2.4px solid currentColor;
+    background: var(--card);
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
+    user-select: none;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    animation: popIn 0.24s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+  }
+  .chip.g-red { color: var(--c-red); background: var(--c-red-bg); }
+  .chip.g-blue { color: var(--c-blue); background: var(--c-blue-bg); }
+  .chip.g-purp { color: var(--c-purp); background: var(--c-purp-bg); }
+  .chip.g-amb { color: var(--c-amb); background: var(--c-amb-bg); }
+  .chip.g-ok { color: var(--c-ok); background: var(--c-ok-bg); }
+
+  .draggable { cursor: grab; touch-action: none; }
+  .draggable:hover { transform: translateY(-2px) scale(1.03); }
+  .draggable:active { cursor: grabbing; transform: scale(1.05); }
+  .selected { box-shadow: 0 0 0 4px rgba(109, 74, 255, 0.45) !important; transform: scale(1.05); }
+  .target-hint { outline: 2.4px dashed var(--c-ok); outline-offset: 2px; cursor: pointer; }
+  .drop-hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 5px rgba(5, 150, 105, 0.36) !important;
+    border-color: var(--c-ok) !important;
+    background: var(--c-ok-bg) !important;
+  }
+
+  .chip-one-final {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 50px;
+    padding: 5px 14px;
+    border-radius: 12px;
+    font-weight: 900;
+    color: var(--c-ok);
+    background: var(--c-ok-bg);
+    border: 2.6px solid var(--c-ok);
+    box-shadow: 0 0 16px rgba(5, 150, 105, 0.34);
+    animation: oneFlash 0.48s cubic-bezier(0.22, 1.4, 0.36, 1);
+  }
+  .chip-one-final .big1 { font-size: 1.45rem; line-height: 1; }
+  .chip-one-final .sub1 { font-size: 0.72rem; opacity: 0.92; margin-top: 1px; }
+
+  /* CAPA DE VOLATILIZACIÓN DEL "1" */
+  .volatize-layer { position: fixed; inset: 0; pointer-events: none; z-index: 9998; overflow: hidden; }
+  .vol-one {
+    position: fixed;
+    transform: translate(-50%, -50%) scale(0.5);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border-radius: 14px;
+    font-weight: 900;
+    color: #fff;
+    background: linear-gradient(135deg, #059669, #10b981);
+    border: 2.5px solid #a7f3d0;
+    box-shadow: 0 0 24px rgba(16, 185, 129, 0.65);
+    animation: volAppear 0.55s cubic-bezier(0.22, 1.45, 0.36, 1) forwards;
+  }
+  .vol-one .v-big { font-size: 1.65rem; line-height: 1; }
+  .vol-one .v-sub { font-size: 0.78rem; opacity: 0.96; margin-top: 2px; white-space: nowrap; }
+  .vol-one.evaporate { animation: volEvap 0.48s ease-out forwards; }
+  .vol-particle {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #d1fae5, #10b981);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
+    transform: translate(-50%, -50%);
+    animation: volSpark 0.55s ease-out forwards;
+  }
+
+  /* CAJAS DE GRUPOS */
+  .block-box {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 13px;
+    border: 2.2px solid var(--bd);
+    background: var(--card);
+    transition: all 0.18s;
+  }
+  .block-box.g-red { border-color: var(--c-red); background: var(--c-red-bg); }
+  .block-box.g-blue { border-color: var(--c-blue); background: var(--c-blue-bg); }
+  .block-box.g-purp { border-color: var(--c-purp); background: var(--c-purp-bg); }
+  .block-box.g-amb { border-color: var(--c-amb); background: var(--c-amb-bg); }
+  .block-box.drop-zone { border: 2.6px dashed var(--c-ok); min-width: 90px; min-height: 52px; cursor: pointer; }
+
+  /* LLAVE HORIZONTAL SVG */
+  .brace-wrap { display: inline-flex; flex-direction: column; align-items: center; max-width: 100%; }
+  .brace-svg { width: 100%; min-width: 86px; height: 18px; margin-top: 3px; display: block; overflow: visible; }
+  .brace-label {
+    margin-top: 4px;
+    font-size: 0.88rem;
+    font-weight: 900;
+    color: var(--tx);
+    background: var(--st);
+    border: 1.5px solid var(--bd);
+    padding: 3px 11px;
+    border-radius: 999px;
+    text-align: center;
+  }
+
+  /* ZONAS DE CLASIFICACIÓN (LEY 4) */
+  .zone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; min-width: 260px; }
+  @media (max-width: 480px) { .zone-grid { grid-template-columns: 1fr; } }
+  .zone-card {
+    background: var(--st);
+    border: 2.4px dashed var(--bd);
+    border-radius: 13px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 88px;
+    transition: all 0.18s;
+    cursor: pointer;
+  }
+  .zone-card.z-red { border-color: var(--c-red); }
+  .zone-card.z-blue { border-color: var(--c-blue); }
+  .zone-title { font-size: 0.8rem; font-weight: 900; text-transform: uppercase; }
+
+  .final-val {
+    font-size: clamp(1.5rem, 3.5vw, 2.15rem);
+    font-weight: 900;
+    color: var(--c-ok);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dock-btns {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* PANEL DE AYUDA INFERIOR EN 3 TARJETAS HORIZONTALES */
+  .right-panel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    align-items: stretch;
+  }
+  @media (max-width: 820px) {
+    .right-panel { grid-template-columns: 1fr; }
+  }
+  .step-card {
+    background: var(--st);
+    border: 2px solid var(--ac);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+  .step-badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 0.76rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--ac);
+    color: #fff;
+  }
+  .step-instr { font-size: clamp(1rem, 2.2vw, 1.15rem); font-weight: 900; color: var(--tx); line-height: 1.28; }
+
+  .live-formula-box {
+    background: var(--card);
+    border: 2px solid var(--bd);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .lf-label { font-size: 0.76rem; font-weight: 900; color: var(--mut); text-transform: uppercase; letter-spacing: 0.4px; }
+  .lf-math { font-size: clamp(1.18rem, 2.5vw, 1.5rem); font-weight: 900; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+
+  .truco-pill {
+    background: var(--c-red-bg);
+    border: 2px solid var(--c-red);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: var(--c-red);
+    line-height: 1.32;
+    display: flex;
+    align-items: center;
+  }
+
+  .drag-ghost {
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    z-index: 9999;
+    display: none;
+    transform: translate(-50%, -50%) scale(1.08);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+  }
+
+  @keyframes popIn { 0% { opacity: 0; transform: scale(0.72); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes oneFlash { 0% { transform: scale(0.5); box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.65); } 60% { transform: scale(1.14); box-shadow: 0 0 0 12px rgba(5, 150, 105, 0); } 100% { transform: scale(1); } }
+  @keyframes volAppear { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.45); } 45% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } }
+  @keyframes volEvap { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); filter: blur(0); } 100% { opacity: 0; transform: translate(-50%, -95%) scale(1.48); filter: blur(4px); } }
+  @keyframes volSpark { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.15); } }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ENCABEZADO -->
+  <header class="hero">
+    <div class="hero-title">
+      <h1>Leyes de los Exponentes · Laboratorio Arrastrable</h1>
+      <span>Despliega, arrastra y ve toda la cadena de igualdades paso a paso</span>
+    </div>
+    <div class="hero-btns">
+      <div class="ui-zoom-group" title="Tamaño de letra para proyección">
+        <button type="button" class="ui-zoom-btn" id="uiZoomOut">A−</button>
+        <span class="ui-zoom-pct" id="uiZoomPct">100%</span>
+        <button type="button" class="ui-zoom-btn" id="uiZoomIn">A+</button>
+      </div>
+      <button type="button" class="icon-btn" id="btnSound" title="Activar/silenciar sonido">🔊</button>
+      <button type="button" class="icon-btn" id="btnTheme" title="Cambiar tema claro/oscuro">🌓</button>
+    </div>
+  </header>
+
+  <!-- EXACTAMENTE 2 PESTAÑAS PRINCIPALES -->
+  <nav class="tabs-nav" aria-label="Tipo de base">
+    <button type="button" class="tab-btn active" id="tabNum">
+      🔢 Con Números <span class="tab-pill">2, 3, 5, 10...</span>
+    </button>
+    <button type="button" class="tab-btn" id="tabVar">
+      🔤 Con Letras <span class="tab-pill">x, y, a, b...</span>
+    </button>
+  </nav>
+
+  <!-- CONTROLES SUPERIORES -->
+  <section class="card ctrl-card">
+    <div class="law-pills" id="lawPills"></div>
+    <div class="params-row">
+      <div class="params-group" id="paramsGroup"></div>
+      <div class="params-group">
+        <button type="button" class="btn pri" id="btnRandom">🎲 Nuevo ejemplo</button>
+        <button type="button" class="btn sec" id="btnReset">↺ Reiniciar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPACIO DE TRABAJO APILADO AL 100% DEL ANCHO -->
+  <main class="workspace">
+    <!-- PIZARRA PRINCIPAL (CADENA ACUMULATIVA DE IGUALDADES) -->
+    <section class="card board-card" id="boardCard">
+      <div class="board-head">
+        <div class="board-head-left">
+          <span class="law-tag" id="lawTag"></span>
+          <span class="hint-mini">Arrastra o toca origen y destino</span>
+        </div>
+        <div>
+          <button type="button" class="btn pri fs-board-open" id="btnFsBoard">⛶ Ampliar pizarra</button>
+          <button type="button" class="btn sec fs-board-close" id="btnFsBoardClose">✕ Salir de pantalla completa</button>
+        </div>
+      </div>
+      <div class="board-chain" id="stage"></div>
+      <div class="dock-btns" id="dockBtns"></div>
+    </section>
+
+    <!-- TIRA HORIZONTAL INFERIOR (3 BLOQUES) -->
+    <aside class="card right-panel">
+      <div class="step-card">
+        <span class="step-badge" id="stepBadge">Paso 1 de 3</span>
+        <div class="step-instr" id="stepInstr"></div>
+      </div>
+
+      <div class="live-formula-box">
+        <span class="lf-label">Fórmula viva</span>
+        <div class="lf-math" id="liveFormula"></div>
+      </div>
+
+      <div class="truco-pill" id="trucoPill"></div>
+    </aside>
+  </main>
+</div>
+
+<div id="dragGhost" class="drag-ghost"></div>
+<div id="volatizeLayer" class="volatize-layer" aria-hidden="true"></div>
+
+<script>
+(() => {
+  /* ====== CONFIGURACIÓN DE BASES, COLORES Y 7 LEYES ====== */
+  const NUM_BASES = ['2', '3', '4', '5', '7', '10', '12'];
+  const VAR_BASES = ['x', 'y', 'a', 'b', 'm', 'n'];
+  const GROUP_COLORS = ['g-red', 'g-blue', 'g-purp', 'g-amb'];
+  const TEXT_COLORS = ['c-red', 'c-blue', 'c-purp', 'c-amb'];
+
+  const LAWS = [
+    { id: 'prod',  name: '1. Producto (aᵐ·aⁿ)',     short: '1. Producto',             truco: '💡 Misma base multiplicando: se suman los exponentes.' },
+    { id: 'quot',  name: '2. Cociente (aᵐ/aⁿ)',     short: '2. Cociente',             truco: '💡 Misma base dividiendo: se restan los exponentes.' },
+    { id: 'powp',  name: '3. Potencia de potencia', short: '3. Potencia de potencia', truco: '💡 Potencia de potencia: se multiplican exponentes.' },
+    { id: 'powpr', name: '4. Potencia de producto', short: '4. Potencia de producto', truco: '💡 Reparte el exponente a cada base.' },
+    { id: 'powq',  name: '5. Potencia de cociente', short: '5. Potencia de cociente', truco: '💡 Reparte el exponente arriba y abajo.' },
+    { id: 'zero',  name: '6. Exponente cero (a⁰)',  short: '6. Exponente cero',       truco: '💡 Todo dividido entre sí mismo es 1.' },
+    { id: 'neg',   name: '7. Exponente negativo',   short: '7. Exponente negativo',   truco: '💡 Baja la potencia: el signo cambia a +.' }
+  ];
+
+  /* ====== WEB AUDIO API ====== */
+  let soundOn = true;
+  let audioCtx = null;
+  function playTone(freq = 520, dur = 0.08, type = 'sine') {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+
+  /* ====== ESTADO GLOBAL ====== */
+  const state = {
+    mode: 'num',
+    law: 'quot',
+    a: '10',
+    b: '3',
+    m: 5,
+    n: 2,
+    expanded: false,
+    merged: false,
+    compacted: false,
+    numChips: [],
+    denChips: [],
+    onesCount: 0,
+    onesCleared: false,
+    negMoved: false,
+    innerExpanded: false,
+    blocksJoined: 1,
+    poolA: 0,
+    poolB: 0,
+    zoneA: 0,
+    zoneB: 0,
+    fracJoined: 0,
+    selectedDrag: null
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const randItem = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+  /* ====== ESCALA GLOBAL A- / A+ PARA PROYECCIÓN ====== */
+  let uiScale = 1;
+  function applyUiScale() {
+    document.documentElement.style.setProperty('--ui-scale', uiScale);
+    $('uiZoomPct').textContent = Math.round(uiScale * 100) + '%';
+  }
+  $('uiZoomIn').addEventListener('click', () => {
+    uiScale = Math.min(1.5, +(uiScale + 0.1).toFixed(2));
+    applyUiScale();
+    playTone(580, 0.05);
+  });
+  $('uiZoomOut').addEventListener('click', () => {
+    uiScale = Math.max(0.8, +(uiScale - 0.1).toFixed(2));
+    applyUiScale();
+    playTone(440, 0.05);
+  });
+
+  /* ====== PANTALLA COMPLETA DE LA PIZARRA ====== */
+  $('btnFsBoard').addEventListener('click', () => {
+    $('boardCard').classList.add('fs-board');
+    playTone(620, 0.07);
+  });
+  $('btnFsBoardClose').addEventListener('click', () => {
+    $('boardCard').classList.remove('fs-board');
+    playTone(420, 0.06);
+  });
+
+  /* ====== HELPERS DE NOTACIÓN Y CADENA ====== */
+  function powHTML(base, exp, baseCls = 'c-red', expCls = '') {
+    const eCls = expCls || baseCls;
+    return `<span class="math"><span class="${baseCls}">${base}</span><sup class="${eCls}">${exp}</sup></span>`;
+  }
+  function fracHTML(num, den) {
+    return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+  }
+  function baseLabel(val) {
+    return state.mode === 'num' ? `el ${val}` : `la ${val}`;
+  }
+  function chainBox(label, contentHTML, status = 'ref') {
+    const cls = status === 'active' ? 'is-active' : status === 'final' ? 'is-final' : 'is-ref';
+    return `<div class="chain-step ${cls}"><span class="chain-lbl">${label}</span>${contentHTML}</div>`;
+  }
+  const eqSep = () => `<span class="eq-sep" aria-hidden="true">=</span>`;
+
+  function withBrace(contentHTML, labelHTML, strokeColor = 'var(--ac)') {
+    return `<div class="brace-wrap">
+      ${contentHTML}
+      <svg class="brace-svg" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 3 2 Q 3 10 14 10 L 89 10 Q 100 10 100 17 Q 100 10 111 10 L 186 10 Q 197 10 197 2"
+              fill="none" stroke="${strokeColor}" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <div class="brace-label">${labelHTML}</div>
+    </div>`;
+  }
+
+  function originalMathHTML() {
+    const { a, b, m, n } = state;
+    if (state.law === 'prod') {
+      return `<div style="font-size:1.65rem">${powHTML(a, m, 'c-red')} <span class="dot">·</span> ${powHTML(a, n, 'c-blue')}</div>`;
+    }
+    if (state.law === 'quot' || state.law === 'zero' || state.law === 'neg') {
+      return `<div style="font-size:1.6rem">${fracHTML(powHTML(a, m, 'c-red'), powHTML(a, n, 'c-blue'))}</div>`;
+    }
+    if (state.law === 'powp') {
+      return `<div style="font-size:1.65rem"><span class="math">(${powHTML(a, m, 'c-red')})<sup class="c-blue">${n}</sup></span></div>`;
+    }
+    if (state.law === 'powpr') {
+      return `<div style="font-size:1.65rem"><span class="math">(<span class="c-red">${a}</span><span class="dot">·</span><span class="c-blue">${b}</span>)<sup class="c-purp">${n}</sup></span></div>`;
+    }
+    return `<div style="font-size:1.45rem"><span class="math">(${fracHTML(`<span class="c-red">${a}</span>`, `<span class="c-blue">${b}</span>`)})<sup class="c-purp">${n}</sup></span></div>`;
+  }
+
+  function resetProgress() {
+    state.expanded = false;
+    state.merged = false;
+    state.compacted = false;
+    state.numChips = Array.from({ length: state.m }, (_, i) => ({ id: 'N' + i, used: false }));
+    state.denChips = Array.from({ length: state.n }, (_, i) => ({ id: 'D' + i, used: false }));
+    state.onesCount = 0;
+    state.onesCleared = false;
+    state.negMoved = false;
+    state.innerExpanded = false;
+    state.blocksJoined = 1;
+    state.poolA = state.n;
+    state.poolB = state.n;
+    state.zoneA = 0;
+    state.zoneB = 0;
+    state.fracJoined = 0;
+    state.selectedDrag = null;
+    hideGhost();
+  }
+
+  function adjustValidParams() {
+    const bases = state.mode === 'num' ? NUM_BASES : VAR_BASES;
+    if (!bases.includes(state.a)) state.a = bases[0];
+    if (!bases.includes(state.b) || state.b === state.a) {
+      state.b = bases.find(x => x !== state.a) || bases[1];
+    }
+    if (state.law === 'prod' && state.m + state.n > 9) { state.m = 4; state.n = 2; }
+    if (state.law === 'quot' && state.m <= state.n) { state.m = 5; state.n = 2; }
+    if (state.law === 'powp') {
+      state.m = Math.min(4, Math.max(2, state.m));
+      state.n = Math.min(3, Math.max(2, state.n));
+      if (state.m * state.n > 10) { state.m = 2; state.n = 3; }
+    }
+    if (state.law === 'powpr' || state.law === 'powq') state.n = Math.min(4, Math.max(2, state.n));
+    if (state.law === 'zero') { state.m = Math.min(5, Math.max(2, state.m)); state.n = state.m; }
+    if (state.law === 'neg' && state.m >= state.n) { state.m = 2; state.n = 5; }
+  }
+
+  function randomizeExample() {
+    const bases = state.mode === 'num' ? NUM_BASES : VAR_BASES;
+    state.a = randItem(bases);
+    let b2 = randItem(bases);
+    while (b2 === state.a) b2 = randItem(bases);
+    state.b = b2;
+
+    if (state.law === 'prod') { state.m = randInt(2, 5); state.n = randInt(2, 4); }
+    else if (state.law === 'quot') { state.n = randInt(2, 3); state.m = randInt(state.n + 1, 6); }
+    else if (state.law === 'powp') {
+      const pairs = [[2,2],[2,3],[3,2],[3,3],[4,2]];
+      const p = randItem(pairs);
+      state.m = p[0]; state.n = p[1];
+    }
+    else if (state.law === 'powpr' || state.law === 'powq') { state.n = randInt(2, 4); }
+    else if (state.law === 'zero') { state.m = randInt(2, 5); state.n = state.m; }
+    else if (state.law === 'neg') { state.m = randInt(1, 3); state.n = randInt(state.m + 1, 6); }
+
+    resetProgress();
+    renderAll();
+    playTone(460, 0.06);
+  }
+
+  /* ====== CONTROLES SUPERIORES ====== */
+  function renderLawPills() {
+    $('lawPills').innerHTML = LAWS.map(l =>
+      `<button type="button" class="law-pill ${state.law === l.id ? 'active' : ''}" data-law="${l.id}">${l.name}</button>`
+    ).join('');
+    $('lawPills').querySelectorAll('.law-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.law = btn.dataset.law;
+        adjustValidParams();
+        resetProgress();
+        renderAll();
+        playTone(500, 0.05);
+      });
+    });
+  }
+
+  function buildSel(id, lbl, opts, cur, cls) {
+    return `<span class="sel-wrap ${cls}"><label for="${id}">${lbl}</label><select id="${id}">` +
+      opts.map(v => `<option value="${v}" ${String(v) === String(cur) ? 'selected' : ''}>${v}</option>`).join('') +
+      `</select></span>`;
+  }
+
+  function renderParams() {
+    const bases = state.mode === 'num' ? NUM_BASES : VAR_BASES;
+    let html = buildSel('selA', 'Base:', bases, state.a, 's-red');
+    if (state.law === 'powpr' || state.law === 'powq') {
+      html += buildSel('selB', 'Base 2:', bases.filter(x => x !== state.a), state.b, 's-blue');
+      html += buildSel('selN', 'Exp:', [2, 3, 4], state.n, 's-purp');
+    } else if (state.law === 'zero') {
+      html += buildSel('selM', 'Exp:', [2, 3, 4, 5], state.m, 's-purp');
+    } else if (state.law === 'powp') {
+      html += buildSel('selM', 'Adentro:', [2, 3, 4], state.m, 's-red');
+      const maxN = Math.min(4, Math.floor(10 / state.m));
+      html += buildSel('selN', 'Grupos:', [2, 3, 4].filter(v => v <= maxN), state.n, 's-blue');
+    } else if (state.law === 'quot') {
+      html += buildSel('selM', 'Arriba:', [3, 4, 5, 6], state.m, 's-red');
+      html += buildSel('selN', 'Abajo:', [1, 2, 3, 4, 5].filter(v => v < state.m), state.n, 's-blue');
+    } else if (state.law === 'neg') {
+      html += buildSel('selM', 'Arriba:', [1, 2, 3, 4], state.m, 's-red');
+      html += buildSel('selN', 'Abajo:', [2, 3, 4, 5, 6].filter(v => v > state.m), state.n, 's-blue');
+    } else {
+      html += buildSel('selM', 'm:', [1, 2, 3, 4, 5, 6], state.m, 's-red');
+      html += buildSel('selN', 'n:', [1, 2, 3, 4, 5].filter(v => state.m + v <= 9), state.n, 's-blue');
+    }
+    $('paramsGroup').innerHTML = html;
+
+    if ($('selA')) $('selA').addEventListener('change', e => {
+      state.a = e.target.value;
+      if (state.b === state.a) state.b = bases.find(x => x !== state.a);
+      resetProgress(); renderAll();
+    });
+    if ($('selB')) $('selB').addEventListener('change', e => {
+      state.b = e.target.value; resetProgress(); renderAll();
+    });
+    if ($('selM')) $('selM').addEventListener('change', e => {
+      state.m = parseInt(e.target.value, 10);
+      if (state.law === 'zero') state.n = state.m;
+      if (state.law === 'quot' && state.n >= state.m) state.n = state.m - 1;
+      if (state.law === 'neg' && state.n <= state.m) state.n = state.m + 1;
+      if (state.law === 'powp' && state.m * state.n > 10) state.n = Math.floor(10 / state.m);
+      if (state.law === 'prod' && state.m + state.n > 9) state.n = 9 - state.m;
+      resetProgress(); renderAll();
+    });
+    if ($('selN')) $('selN').addEventListener('change', e => {
+      state.n = parseInt(e.target.value, 10);
+      resetProgress(); renderAll();
+    });
+  }
+
+  /* ====== MOTOR DE ARRASTRE Y VOLATILIZACIÓN DEL "1" ====== */
+  const ghost = $('dragGhost');
+  const volLayer = $('volatizeLayer');
+
+  function hideGhost() {
+    ghost.style.display = 'none';
+    ghost.innerHTML = '';
+    document.querySelectorAll('.drop-hover').forEach(el => el.classList.remove('drop-hover'));
+  }
+
+  function spawnVolatizeOne(x, y, baseText, keepFinal = false) {
+    if (!volLayer) return;
+    const badge = document.createElement('div');
+    badge.className = 'vol-one';
+    badge.style.left = x + 'px';
+    badge.style.top = y + 'px';
+    badge.innerHTML = `<span class="v-big">1</span><span class="v-sub">${baseText}/${baseText} = 1</span>`;
+    volLayer.appendChild(badge);
+
+    setTimeout(() => {
+      badge.classList.add('evaporate');
+      const count = keepFinal ? 10 : 8;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('span');
+        p.className = 'vol-particle';
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.35 - 0.17);
+        const dist = 34 + Math.random() * 28;
+        p.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+        p.style.setProperty('--dy', Math.round(Math.sin(angle) * dist - 14) + 'px');
+        volLayer.appendChild(p);
+        setTimeout(() => p.remove(), 580);
+      }
+      if (!keepFinal) playTone(920, 0.09, 'sine');
+      setTimeout(() => badge.remove(), 500);
+    }, 550);
+  }
+
+  function isValidDrop(dragType, dropType) {
+    if (dragType === 'prod-block' && dropType === 'prod-target') return true;
+    if (dragType === 'num-chip' && dropType === 'den-chip') return true;
+    if (dragType === 'den-chip' && dropType === 'num-chip') return true;
+    if (dragType === 'powp-block' && dropType === 'powp-target') return true;
+    if (dragType === 'prod-a' && dropType === 'zone-a') return true;
+    if (dragType === 'prod-b' && dropType === 'zone-b') return true;
+    if (dragType === 'frac-item' && dropType === 'frac-target') return true;
+    if (dragType === 'neg-chip' && dropType === 'neg-den') return true;
+    return false;
+  }
+
+  function handleDrop(dragType, dragId, dropType, dropId, dropX = null, dropY = null) {
+    if (dragType === 'prod-block' && dropType === 'prod-target') {
+      state.merged = true;
+      playTone(660, 0.1, 'triangle');
+    } else if ((dragType === 'num-chip' && dropType === 'den-chip') || (dragType === 'den-chip' && dropType === 'num-chip')) {
+      const nId = dragType === 'num-chip' ? dragId : dropId;
+      const dId = dragType === 'den-chip' ? dragId : dropId;
+      const nc = state.numChips.find(c => c.id === nId && !c.used);
+      const dc = state.denChips.find(c => c.id === dId && !c.used);
+      if (nc && dc) {
+        nc.used = true;
+        dc.used = true;
+        state.onesCount++;
+        const remNumAfter = state.numChips.filter(c => !c.used).length;
+        const isFinalKeep = (remNumAfter === 0);
+        playTone(isFinalKeep ? 840 : 740, 0.12, 'triangle');
+        if (dropX !== null && dropY !== null) {
+          spawnVolatizeOne(dropX, dropY, state.a, isFinalKeep);
+        }
+      }
+    } else if (dragType === 'powp-block' && dropType === 'powp-target') {
+      state.blocksJoined++;
+      playTone(660, 0.09, 'triangle');
+    } else if (dragType === 'prod-a' && dropType === 'zone-a') {
+      if (state.poolA > 0) { state.poolA--; state.zoneA++; playTone(620, 0.07); }
+    } else if (dragType === 'prod-b' && dropType === 'zone-b') {
+      if (state.poolB > 0) { state.poolB--; state.zoneB++; playTone(700, 0.07); }
+    } else if (dragType === 'frac-item' && dropType === 'frac-target') {
+      state.fracJoined++;
+      playTone(660, 0.09, 'triangle');
+    } else if (dragType === 'neg-chip' && dropType === 'neg-den') {
+      state.negMoved = true;
+      playTone(800, 0.14, 'triangle');
+    }
+    renderStageAndRight();
+  }
+
+  function setupDragAndTap() {
+    const draggables = $('stage').querySelectorAll('[data-drag-type]');
+    const targets = $('stage').querySelectorAll('[data-drop-type]');
+
+    draggables.forEach(el => {
+      el.addEventListener('pointerdown', (ev) => {
+        ev.preventDefault();
+        const type = el.dataset.dragType;
+        const id = el.dataset.dragId || '';
+        const startX = ev.clientX;
+        const startY = ev.clientY;
+        let moved = false;
+
+        const onMove = (me) => {
+          if (!moved && Math.hypot(me.clientX - startX, me.clientY - startY) > 6) {
+            moved = true;
+            ghost.innerHTML = el.outerHTML;
+            ghost.style.display = 'block';
+            el.style.opacity = '0.35';
+          }
+          if (moved) {
+            ghost.style.left = me.clientX + 'px';
+            ghost.style.top = me.clientY + 'px';
+            document.querySelectorAll('.drop-hover').forEach(t => t.classList.remove('drop-hover'));
+            const under = document.elementFromPoint(me.clientX, me.clientY);
+            const dropEl = under && under.closest('[data-drop-type]');
+            if (dropEl && isValidDrop(type, dropEl.dataset.dropType)) {
+              dropEl.classList.add('drop-hover');
+            }
+          }
+        };
+
+        const onUp = (ue) => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          el.style.opacity = '';
+
+          if (moved) {
+            const under = document.elementFromPoint(ue.clientX, ue.clientY);
+            const dropEl = under && under.closest('[data-drop-type]');
+            hideGhost();
+            if (dropEl && isValidDrop(type, dropEl.dataset.dropType)) {
+              const r = dropEl.getBoundingClientRect();
+              handleDrop(type, id, dropEl.dataset.dropType, dropEl.dataset.dropId || '', r.left + r.width / 2, r.top + r.height / 2);
+            }
+          } else {
+            if (state.selectedDrag && el.dataset.dropType && isValidDrop(state.selectedDrag.type, el.dataset.dropType)) {
+              const prev = state.selectedDrag;
+              state.selectedDrag = null;
+              const r = el.getBoundingClientRect();
+              handleDrop(prev.type, prev.id, el.dataset.dropType, el.dataset.dropId || '', r.left + r.width / 2, r.top + r.height / 2);
+              return;
+            }
+            if (state.selectedDrag && state.selectedDrag.type === type && state.selectedDrag.id === id) {
+              state.selectedDrag = null;
+            } else {
+              state.selectedDrag = { type, id };
+              playTone(620, 0.04);
+            }
+            renderStageAndRight();
+          }
+        };
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      });
+    });
+
+    targets.forEach(t => {
+      if (t.dataset.dragType) return;
+      t.addEventListener('click', () => {
+        if (!state.selectedDrag) return;
+        if (isValidDrop(state.selectedDrag.type, t.dataset.dropType)) {
+          const { type, id } = state.selectedDrag;
+          state.selectedDrag = null;
+          const r = t.getBoundingClientRect();
+          handleDrop(type, id, t.dataset.dropType, t.dataset.dropId || '', r.left + r.width / 2, r.top + r.height / 2);
+        }
+      });
+    });
+  }
+
+  /* ====== RENDER DE LA CADENA DE IGUALDADES Y TIRA INFERIOR ====== */
+  function renderStageAndRight() {
+    const info = LAWS.find(l => l.id === state.law);
+    $('lawTag').textContent = info.short;
+    $('trucoPill').textContent = info.truco;
+
+    const { a, b, m, n } = state;
+    const isSel = (t, id = '') => state.selectedDrag && state.selectedDrag.type === t && state.selectedDrag.id === id ? 'selected' : '';
+
+    let chainHTML = chainBox('Original', originalMathHTML(), !state.expanded ? 'active' : 'ref');
+    let btnsHTML = '';
+    let stepBadge = '';
+    let stepInstr = '';
+    let liveFormula = '';
+
+    /* === LEY 1: PRODUCTO === */
+    if (state.law === 'prod') {
+      if (!state.expanded) {
+        btnsHTML = `<button type="button" class="btn pri" id="actExpand">⚡ Desplegar</button>`;
+        stepBadge = 'Paso 1 de 3';
+        stepInstr = 'Toca ⚡ Desplegar';
+        liveFormula = `${powHTML(a, m, 'c-red')} · ${powHTML(a, n, 'c-blue')}`;
+      } else if (!state.merged) {
+        const redChips = Array.from({ length: m }, (_, i) => `<span class="chip g-red" style="animation-delay:${i*40}ms">${a}</span>`).join('<span class="dot">·</span>');
+        const blueChips = Array.from({ length: n }, (_, i) => `<span class="chip g-blue" style="animation-delay:${i*40}ms">${a}</span>`).join('<span class="dot">·</span>');
+        const deployHTML = `<div class="horiz-row">
+          <div class="block-box g-red drop-zone" data-drop-type="prod-target">${redChips}</div>
+          <span class="dot" style="font-size:1.35rem">·</span>
+          <div class="block-box g-blue draggable ${isSel('prod-block')}" data-drag-type="prod-block">${blueChips}</div>
+        </div>`;
+        chainHTML += eqSep() + chainBox('Despliegue', deployHTML, 'active');
+        stepBadge = 'Paso 2 de 3';
+        stepInstr = 'Arrastra el grupo azul sobre el rojo';
+        liveFormula = `${powHTML(a, m, 'c-red')} · ${powHTML(a, n, 'c-blue')} = <span class="math">${a}<sup><span class="c-red">${m}</span>+<span class="c-blue">${n}</span></sup></span>`;
+      } else {
+        const total = m + n;
+        const row = `<div class="horiz-row">` +
+          Array.from({ length: m }, () => `<span class="chip g-red">${a}</span>`).join('<span class="dot">·</span>') +
+          `<span class="dot">·</span>` +
+          Array.from({ length: n }, () => `<span class="chip g-blue">${a}</span>`).join('<span class="dot">·</span>') +
+          `</div>`;
+        const lbl = `<span class="c-red">${m}</span> + <span class="c-blue">${n}</span> = <span class="c-ok">${total}</span> veces ${baseLabel(a)}`;
+        chainHTML += eqSep() + chainBox('Agrupado', withBrace(row, lbl, 'var(--ac)'), state.compacted ? 'ref' : 'active');
+
+        if (!state.compacted) {
+          btnsHTML = `<button type="button" class="btn ok" id="actCompact">📦 Compactar en ${a}<sup>${total}</sup></button>`;
+          stepBadge = 'Paso 3 de 3';
+          stepInstr = 'Toca 📦 Compactar';
+          liveFormula = `${powHTML(a, m, 'c-red')} · ${powHTML(a, n, 'c-blue')} = <span class="math">${a}<sup><span class="c-red">${m}</span>+<span class="c-blue">${n}</span></sup></span>`;
+        } else {
+          chainHTML += eqSep() + chainBox('Resultado', `<div class="final-val">${powHTML(a, total, 'c-ok')}</div>`, 'final');
+          stepBadge = '¡Listo! ✅';
+          stepInstr = `Quedaron ${total} veces ${baseLabel(a)}`;
+          liveFormula = `${powHTML(a, m, 'c-red')} · ${powHTML(a, n, 'c-blue')} = ${powHTML(a, total, 'c-ok')}`;
+        }
+      }
+    }
+
+    /* === LEYES 2, 6 y 7: COCIENTE, CERO Y NEGATIVO === */
+    else if (state.law === 'quot' || state.law === 'zero' || state.law === 'neg') {
+      const remNum = state.numChips.filter(c => !c.used);
+      const remDen = state.denChips.filter(c => !c.used);
+      const canPair = state.expanded && remNum.length > 0 && remDen.length > 0;
+      const diff = Math.abs(m - n);
+
+      if (!state.expanded) {
+        btnsHTML = `<button type="button" class="btn pri" id="actExpand">⚡ Desplegar</button>`;
+        stepBadge = 'Paso 1 de 3';
+        stepInstr = 'Toca ⚡ Desplegar';
+        liveFormula = fracHTML(powHTML(a, m, 'c-red'), powHTML(a, n, 'c-blue'));
+      } else {
+        const numInner = remNum.length > 0
+          ? remNum.map((c, i) => `<span class="chip g-red ${canPair ? 'draggable target-hint ' + isSel('num-chip', c.id) : ''}" style="animation-delay:${i*35}ms" data-drag-type="num-chip" data-drag-id="${c.id}" data-drop-type="num-chip" data-drop-id="${c.id}">${a}</span>`).join('<span class="dot">·</span>')
+          : `<span class="chip-one-final"><span class="big1">1</span><span class="sub1">último 1</span></span>`;
+        const denInner = remDen.length > 0
+          ? remDen.map((c, i) => `<span class="chip g-blue ${canPair ? 'draggable target-hint ' + isSel('den-chip', c.id) : ''}" style="animation-delay:${i*35}ms" data-drag-type="den-chip" data-drag-id="${c.id}" data-drop-type="den-chip" data-drop-id="${c.id}">${a}</span>`).join('<span class="dot">·</span>')
+          : `<span class="chip g-ok">1</span>`;
+
+        let deployContent = '';
+        if (canPair) {
+          deployContent = fracHTML(numInner, denInner);
+        } else if (state.law === 'quot') {
+          deployContent = withBrace(`<div class="factor-row">${numInner}</div>`, `Quedan <span class="c-red">${diff}</span> veces ${baseLabel(a)}`, 'var(--c-red)');
+        } else if (state.law === 'zero') {
+          deployContent = withBrace(`<span class="chip-one-final"><span class="big1">1</span><span class="sub1">${a}/${a} = 1</span></span>`, `El último par forma <span class="c-ok">1</span> (¡no es 0!)`, 'var(--c-ok)');
+        } else {
+          const bracedDen = withBrace(`<div class="factor-row">${denInner}</div>`, `Sobran <span class="c-blue">${diff}</span> veces abajo`, 'var(--c-blue)');
+          deployContent = fracHTML(numInner, bracedDen);
+        }
+
+        const deployDone = state.compacted || (state.law === 'neg' && state.onesCleared);
+        chainHTML += eqSep() + chainBox('Despliegue', deployContent, deployDone ? 'ref' : 'active');
+
+        if (canPair) {
+          stepBadge = 'Paso 2 de 3';
+          stepInstr = `Arrastra un ${a} de arriba sobre uno de abajo para formar un 1`;
+          liveFormula = `${fracHTML(powHTML(a, m, 'c-red'), powHTML(a, n, 'c-blue'))} = <span class="math">${a}<sup><span class="c-red">${m}</span>−<span class="c-blue">${n}</span></sup></span>`;
+        } else if (!deployDone) {
+          if (state.law === 'quot') {
+            btnsHTML = `<button type="button" class="btn ok" id="actFinishFrac">📦 Compactar en ${a}<sup>${diff}</sup></button>`;
+            stepBadge = 'Paso 3 de 3';
+            stepInstr = 'Toca 📦 Compactar';
+            liveFormula = `${fracHTML(powHTML(a, m, 'c-red'), powHTML(a, n, 'c-blue'))} = <span class="math">${a}<sup><span class="c-red">${m}</span>−<span class="c-blue">${n}</span></sup></span>`;
+          } else if (state.law === 'zero') {
+            btnsHTML = `<button type="button" class="btn ok" id="actFinishFrac">✨ Ver resultado ${a}⁰ = 1</button>`;
+            stepBadge = 'Paso 3 de 3';
+            stepInstr = 'Toca ✨ Ver resultado';
+            liveFormula = `${fracHTML(powHTML(a, m, 'c-red'), powHTML(a, m, 'c-blue'))} = ${powHTML(a, `${m}−${m}`, 'c-purp')} = ${powHTML(a, 0, 'c-purp')}`;
+          } else {
+            btnsHTML = `<button type="button" class="btn pri" id="actFinishFrac">➡️ Ver con exponente negativo</button>`;
+            stepBadge = 'Paso 3 de 4';
+            stepInstr = 'Toca ➡️ Ver con exponente negativo';
+            liveFormula = `${fracHTML(powHTML(a, m, 'c-red'), powHTML(a, n, 'c-blue'))} = ${fracHTML('<span class="c-ok">1</span>', powHTML(a, diff, 'c-blue'))}`;
+          }
+        } else {
+          if (state.law === 'quot') {
+            chainHTML += eqSep() + chainBox('Resultado', `<div class="final-val">${diff === 1 ? a : powHTML(a, diff, 'c-ok')}</div>`, 'final');
+            stepBadge = '¡Listo! ✅';
+            stepInstr = `Quedaron ${diff} veces ${baseLabel(a)}`;
+            liveFormula = `${fracHTML(powHTML(a, m, 'c-red'), powHTML(a, n, 'c-blue'))} = ${powHTML(a, diff, 'c-ok')}`;
+          } else if (state.law === 'zero') {
+            chainHTML += eqSep() + chainBox('Resultado', `<div class="final-val">${powHTML(a, 0, 'c-purp')} = 1</div>`, 'final');
+            stepBadge = '¡Listo! ✅';
+            stepInstr = `Todo formó unos: ${a}⁰ = 1`;
+            liveFormula = `${fracHTML(powHTML(a, m, 'c-red'), powHTML(a, m, 'c-blue'))} = ${powHTML(a, 0, 'c-purp')} = <span class="c-ok">1</span>`;
+          } else if (!state.negMoved) {
+            const negBox = `<div class="frac" style="font-size:1.35rem">
+              <div class="num"><span class="chip g-red draggable ${isSel('neg-chip')}" data-drag-type="neg-chip">${a}<sup>−${diff}</sup></span></div>
+              <div class="den"><div class="block-box drop-zone" data-drop-type="neg-den" style="font-size:.8rem;color:var(--mut)">Suelta aquí abajo</div></div>
+            </div>`;
+            chainHTML += eqSep() + chainBox('Baja el negativo', negBox, 'active');
+            stepBadge = 'Paso 4 de 4';
+            stepInstr = `Arrastra ${a}⁻${diff} abajo para hacerlo positivo`;
+            liveFormula = `${fracHTML(powHTML(a, m, 'c-red'), powHTML(a, n, 'c-blue'))} = ${powHTML(a, `−${diff}`, 'c-red')}`;
+          } else {
+            chainHTML += eqSep() + chainBox('Resultado', `<div class="final-val">${powHTML(a, `−${diff}`, 'c-red')} = ${fracHTML('<span class="c-ok">1</span>', powHTML(a, diff, 'c-ok'))}</div>`, 'final');
+            stepBadge = '¡Listo! ✅';
+            stepInstr = `Al bajar, el exponente cambió a +${diff}`;
+            liveFormula = `${powHTML(a, `−${diff}`, 'c-red')} = ${fracHTML('<span class="c-ok">1</span>', powHTML(a, diff, 'c-ok'))}`;
+          }
+        }
+      }
+    }
+
+    /* === LEY 3: POTENCIA DE POTENCIA === */
+    else if (state.law === 'powp') {
+      if (!state.expanded) {
+        btnsHTML = `<button type="button" class="btn pri" id="actExpand">⚡ Desplegar</button>`;
+        stepBadge = 'Paso 1 de 4';
+        stepInstr = 'Toca ⚡ Desplegar';
+        liveFormula = `<span class="math">(${powHTML(a, m, 'c-red')})<sup class="c-blue">${n}</sup></span>`;
+      } else {
+        const groupsRow = `<div class="horiz-row">` +
+          Array.from({ length: n }, (_, i) => {
+            const gc = GROUP_COLORS[i % GROUP_COLORS.length];
+            const tc = TEXT_COLORS[i % TEXT_COLORS.length];
+            return `<div class="block-box ${gc}" style="font-size:1.25rem">(${powHTML(a, m, tc)})</div>`;
+          }).join('<span class="dot">·</span>') + `</div>`;
+        chainHTML += eqSep() + chainBox('Grupos', groupsRow, !state.innerExpanded ? 'active' : 'ref');
+
+        if (!state.innerExpanded) {
+          btnsHTML = `<button type="button" class="btn pri" id="actInner">⚡ Abrir cada grupo</button>`;
+          stepBadge = 'Paso 2 de 4';
+          stepInstr = 'Toca ⚡ Abrir cada grupo';
+          liveFormula = `<span class="math">(${powHTML(a, m, 'c-red')})<sup class="c-blue">${n}</sup></span> = <span class="math">${a}<sup><span class="c-red">${m}</span>×<span class="c-blue">${n}</span></sup></span>`;
+        } else if (state.blocksJoined < n) {
+          let joinedHTML = '';
+          for (let g = 0; g < state.blocksJoined; g++) {
+            const gc = GROUP_COLORS[g % GROUP_COLORS.length];
+            if (g > 0) joinedHTML += '<span class="dot">·</span>';
+            joinedHTML += Array.from({ length: m }, () => `<span class="chip ${gc}">${a}</span>`).join('<span class="dot">·</span>');
+          }
+          let remHTML = '';
+          for (let g = state.blocksJoined; g < n; g++) {
+            const gc = GROUP_COLORS[g % GROUP_COLORS.length];
+            remHTML += `<span class="dot">·</span><div class="block-box ${gc} draggable ${isSel('powp-block', String(g))}" data-drag-type="powp-block" data-drag-id="${g}">` +
+              Array.from({ length: m }, () => `<span class="chip ${gc}">${a}</span>`).join('<span class="dot">·</span>') + `</div>`;
+          }
+          chainHTML += eqSep() + chainBox('Despliegue', `<div class="horiz-row"><div class="block-box drop-zone" data-drop-type="powp-target">${joinedHTML}</div>${remHTML}</div>`, 'active');
+          stepBadge = 'Paso 3 de 4';
+          stepInstr = 'Arrastra cada grupo sobre el primero';
+          liveFormula = `<span class="math">(${powHTML(a, m, 'c-red')})<sup class="c-blue">${n}</sup></span> = <span class="math">${a}<sup><span class="c-red">${m}</span>×<span class="c-blue">${n}</span></sup></span>`;
+        } else {
+          const total = m * n;
+          let allChips = '';
+          for (let g = 0; g < n; g++) {
+            const gc = GROUP_COLORS[g % GROUP_COLORS.length];
+            if (g > 0) allChips += '<span class="dot">·</span>';
+            allChips += Array.from({ length: m }, () => `<span class="chip ${gc}">${a}</span>`).join('<span class="dot">·</span>');
+          }
+          const lbl = `<span class="c-blue">${n}</span> grupos de <span class="c-red">${m}</span> = <span class="c-ok">${total}</span> veces ${baseLabel(a)}`;
+          chainHTML += eqSep() + chainBox('Agrupado', withBrace(`<div class="factor-row">${allChips}</div>`, lbl, 'var(--ac)'), state.compacted ? 'ref' : 'active');
+
+          if (!state.compacted) {
+            btnsHTML = `<button type="button" class="btn ok" id="actCompact">📦 Compactar en ${a}<sup>${total}</sup></button>`;
+            stepBadge = 'Paso 4 de 4';
+            stepInstr = 'Toca 📦 Compactar';
+            liveFormula = `<span class="math">(${powHTML(a, m, 'c-red')})<sup class="c-blue">${n}</sup></span> = <span class="math">${a}<sup><span class="c-red">${m}</span>×<span class="c-blue">${n}</span></sup></span>`;
+          } else {
+            chainHTML += eqSep() + chainBox('Resultado', `<div class="final-val">${powHTML(a, total, 'c-ok')}</div>`, 'final');
+            stepBadge = '¡Listo! ✅';
+            stepInstr = `${n} grupos de ${m} = ${total}`;
+            liveFormula = `<span class="math">(${powHTML(a, m, 'c-red')})<sup class="c-blue">${n}</sup></span> = ${powHTML(a, total, 'c-ok')}`;
+          }
+        }
+      }
+    }
+
+    /* === LEY 4: POTENCIA DE PRODUCTO === */
+    else if (state.law === 'powpr') {
+      if (!state.expanded) {
+        btnsHTML = `<button type="button" class="btn pri" id="actExpand">⚡ Desplegar</button>`;
+        stepBadge = 'Paso 1 de 3';
+        stepInstr = 'Toca ⚡ Desplegar';
+        liveFormula = `<span class="math">(<span class="c-red">${a}</span>·<span class="c-blue">${b}</span>)<sup class="c-purp">${n}</sup></span>`;
+      } else {
+        const allSorted = state.poolA === 0 && state.poolB === 0;
+        let poolHTML = '';
+        if (!allSorted) {
+          const pairs = Math.max(state.poolA, state.poolB);
+          poolHTML = `<div class="horiz-row" style="margin-bottom:8px">` +
+            Array.from({ length: pairs }, (_, i) => {
+              const ca = i < state.poolA ? `<span class="chip g-red draggable ${isSel('prod-a', 'A'+i)}" data-drag-type="prod-a" data-drag-id="A${i}">${a}</span>` : '';
+              const cb = i < state.poolB ? `<span class="chip g-blue draggable ${isSel('prod-b', 'B'+i)}" data-drag-type="prod-b" data-drag-id="B${i}">${b}</span>` : '';
+              return `<div class="block-box">(${ca}${ca && cb ? '<span class="dot">·</span>' : ''}${cb})</div>`;
+            }).join('<span class="dot">·</span>') + `</div>`;
+        }
+
+        const rowA = `<div class="factor-row">${Array.from({ length: state.zoneA }, () => `<span class="chip g-red">${a}</span>`).join('<span class="dot">·</span>')}</div>`;
+        const rowB = `<div class="factor-row">${Array.from({ length: state.zoneB }, () => `<span class="chip g-blue">${b}</span>`).join('<span class="dot">·</span>')}</div>`;
+
+        const contentA = allSorted
+          ? withBrace(rowA, `<span class="c-red">${n}</span> veces ${baseLabel(a)}`, 'var(--c-red)')
+          : (state.zoneA > 0 ? rowA : '<span style="font-size:.82rem;color:var(--mut)">Suelta aquí</span>');
+        const contentB = allSorted
+          ? withBrace(rowB, `<span class="c-blue">${n}</span> veces ${baseLabel(b)}`, 'var(--c-blue)')
+          : (state.zoneB > 0 ? rowB : '<span style="font-size:.82rem;color:var(--mut)">Suelta aquí</span>');
+
+        const sortBox = `${poolHTML}<div class="zone-grid">
+          <div class="zone-card z-red drop-zone" data-drop-type="zone-a">
+            <span class="zone-title c-red">Grupo ${a}</span>${contentA}
+          </div>
+          <div class="zone-card z-blue drop-zone" data-drop-type="zone-b">
+            <span class="zone-title c-blue">Grupo ${b}</span>${contentB}
+          </div>
+        </div>`;
+
+        chainHTML += eqSep() + chainBox(allSorted ? 'Agrupado' : 'Despliegue', sortBox, state.compacted ? 'ref' : 'active');
+
+        if (!allSorted) {
+          btnsHTML = `<button type="button" class="btn sec" id="actAutoSort">✨ Agrupar rápido</button>`;
+          stepBadge = 'Paso 2 de 3';
+          stepInstr = `Arrastra los ${a} rojos y los ${b} azules`;
+          liveFormula = `<span class="math">(<span class="c-red">${a}</span>·<span class="c-blue">${b}</span>)<sup class="c-purp">${n}</sup></span>`;
+        } else if (!state.compacted) {
+          btnsHTML = `<button type="button" class="btn ok" id="actCompact">📦 Compactar</button>`;
+          stepBadge = 'Paso 3 de 3';
+          stepInstr = 'Toca 📦 Compactar';
+          liveFormula = `${powHTML(a, n, 'c-red')} · ${powHTML(b, n, 'c-blue')}`;
+        } else {
+          chainHTML += eqSep() + chainBox('Resultado', `<div class="final-val">${powHTML(a, n, 'c-red')} <span class="dot">·</span> ${powHTML(b, n, 'c-blue')}</div>`, 'final');
+          stepBadge = '¡Listo! ✅';
+          stepInstr = `El exponente ${n} pasó a ambas bases`;
+          liveFormula = `<span class="math">(<span class="c-red">${a}</span>·<span class="c-blue">${b}</span>)<sup class="c-purp">${n}</sup></span> = ${powHTML(a, n, 'c-red')} · ${powHTML(b, n, 'c-blue')}`;
+        }
+      }
+    }
+
+    /* === LEY 5: POTENCIA DE COCIENTE === */
+    else if (state.law === 'powq') {
+      if (!state.expanded) {
+        btnsHTML = `<button type="button" class="btn pri" id="actExpand">⚡ Desplegar</button>`;
+        stepBadge = 'Paso 1 de 3';
+        stepInstr = 'Toca ⚡ Desplegar';
+        liveFormula = `<span class="math">(${fracHTML(`<span class="c-red">${a}</span>`, `<span class="c-blue">${b}</span>`)})<sup class="c-purp">${n}</sup></span>`;
+      } else if (state.fracJoined < n) {
+        const rem = n - state.fracJoined;
+        const pool = Array.from({ length: rem }, (_, i) =>
+          `<div class="block-box draggable ${isSel('frac-item', String(i))}" data-drag-type="frac-item" data-drag-id="${i}">` +
+          fracHTML(`<span class="c-red">${a}</span>`, `<span class="c-blue">${b}</span>`) + `</div>`
+        ).join('<span class="dot">·</span>');
+
+        const uNum = state.fracJoined > 0
+          ? Array.from({ length: state.fracJoined }, () => `<span class="chip g-red">${a}</span>`).join('<span class="dot">·</span>')
+          : `<span style="font-size:.78rem;color:var(--mut)">Arriba</span>`;
+        const uDen = state.fracJoined > 0
+          ? Array.from({ length: state.fracJoined }, () => `<span class="chip g-blue">${b}</span>`).join('<span class="dot">·</span>')
+          : `<span style="font-size:.78rem;color:var(--mut)">Abajo</span>`;
+
+        const joinBox = `<div class="horiz-row" style="margin-bottom:8px">${pool}</div>
+          <div class="block-box drop-zone" data-drop-type="frac-target" style="flex-direction:column">
+            <span style="font-size:.74rem;font-weight:900;color:var(--c-ok)">UNA SOLA FRACCIÓN</span>
+            ${fracHTML(uNum, uDen)}
+          </div>`;
+
+        chainHTML += eqSep() + chainBox('Despliegue', joinBox, 'active');
+        stepBadge = 'Paso 2 de 3';
+        stepInstr = 'Arrastra cada fracción a la caja verde';
+        liveFormula = `<span class="math">(${fracHTML(`<span class="c-red">${a}</span>`, `<span class="c-blue">${b}</span>`)})<sup class="c-purp">${n}</sup></span>`;
+      } else {
+        const uNum = withBrace(
+          `<div class="factor-row">${Array.from({ length: n }, () => `<span class="chip g-red">${a}</span>`).join('<span class="dot">·</span>')}</div>`,
+          `<span class="c-red">${n}</span> veces ${baseLabel(a)}`,
+          'var(--c-red)'
+        );
+        const uDen = withBrace(
+          `<div class="factor-row">${Array.from({ length: n }, () => `<span class="chip g-blue">${b}</span>`).join('<span class="dot">·</span>')}</div>`,
+          `<span class="c-blue">${n}</span> veces ${baseLabel(b)}`,
+          'var(--c-blue)'
+        );
+        chainHTML += eqSep() + chainBox('Agrupado', fracHTML(uNum, uDen), state.compacted ? 'ref' : 'active');
+
+        if (!state.compacted) {
+          btnsHTML = `<button type="button" class="btn ok" id="actCompact">📦 Compactar fracción</button>`;
+          stepBadge = 'Paso 3 de 3';
+          stepInstr = 'Toca 📦 Compactar fracción';
+          liveFormula = fracHTML(powHTML(a, n, 'c-red'), powHTML(b, n, 'c-blue'));
+        } else {
+          chainHTML += eqSep() + chainBox('Resultado', `<div class="final-val">${fracHTML(powHTML(a, n, 'c-red'), powHTML(b, n, 'c-blue'))}</div>`, 'final');
+          stepBadge = '¡Listo! ✅';
+          stepInstr = `El exponente ${n} pasó arriba y abajo`;
+          liveFormula = `<span class="math">(${fracHTML(`<span class="c-red">${a}</span>`, `<span class="c-blue">${b}</span>`)})<sup class="c-purp">${n}</sup></span> = ${fracHTML(powHTML(a, n, 'c-red'), powHTML(b, n, 'c-blue'))}`;
+        }
+      }
+    }
+
+    $('stage').innerHTML = chainHTML;
+    $('dockBtns').innerHTML = btnsHTML;
+    $('stepBadge').textContent = stepBadge;
+    $('stepInstr').textContent = stepInstr;
+    $('liveFormula').innerHTML = liveFormula;
+
+    bindActions();
+    setupDragAndTap();
+  }
+
+  function bindActions() {
+    if ($('actExpand')) $('actExpand').addEventListener('click', () => {
+      state.expanded = true;
+      playTone(540, 0.08);
+      renderStageAndRight();
+    });
+    if ($('actInner')) $('actInner').addEventListener('click', () => {
+      state.innerExpanded = true;
+      playTone(600, 0.08);
+      renderStageAndRight();
+    });
+    if ($('actCompact')) $('actCompact').addEventListener('click', () => {
+      state.compacted = true;
+      playTone(820, 0.14, 'triangle');
+      renderStageAndRight();
+    });
+    if ($('actFinishFrac')) $('actFinishFrac').addEventListener('click', () => {
+      state.onesCleared = true;
+      if (state.law !== 'neg') state.compacted = true;
+      playTone(800, 0.12, 'triangle');
+      renderStageAndRight();
+    });
+    if ($('actAutoSort')) $('actAutoSort').addEventListener('click', () => {
+      state.zoneA += state.poolA;
+      state.zoneB += state.poolB;
+      state.poolA = 0;
+      state.poolB = 0;
+      playTone(700, 0.1, 'triangle');
+      renderStageAndRight();
+    });
+  }
+
+  function renderAll() {
+    $('tabNum').classList.toggle('active', state.mode === 'num');
+    $('tabVar').classList.toggle('active', state.mode === 'var');
+    renderLawPills();
+    renderParams();
+    renderStageAndRight();
+  }
+
+  /* ====== EVENTOS GLOBALES ====== */
+  $('tabNum').addEventListener('click', () => {
+    if (state.mode === 'num') return;
+    state.mode = 'num'; state.a = '10'; state.b = '3';
+    adjustValidParams(); resetProgress(); renderAll(); playTone(520, 0.06);
+  });
+  $('tabVar').addEventListener('click', () => {
+    if (state.mode === 'var') return;
+    state.mode = 'var'; state.a = 'x'; state.b = 'y';
+    adjustValidParams(); resetProgress(); renderAll(); playTone(580, 0.06);
+  });
+  $('btnRandom').addEventListener('click', randomizeExample);
+  $('btnReset').addEventListener('click', () => {
+    resetProgress(); renderStageAndRight(); playTone(380, 0.06);
+  });
+  $('btnTheme').addEventListener('click', () => document.body.classList.toggle('dark'));
+  $('btnSound').addEventListener('click', () => {
+    soundOn = !soundOn;
+    $('btnSound').textContent = soundOn ? '🔊' : '🔇';
+    if (soundOn) playTone(600, 0.06);
+  });
+
+  /* ====== INICIO ====== */
+  applyUiScale();
+  resetProgress();
+  renderAll();
+})();
+</script>
+</body>
+</html>
